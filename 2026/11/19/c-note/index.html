@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  
+  
+  <title>c note | learning 1</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta name="description" content="C语言递归求数组最大值核心思想 “分而治之” 的极简版：把大问题拆成小问题，直到问题小到可以直接解决。 一、 题目要求与基本思想题目要求：用递归方法求一维数组中最大整数。数组的大小使用宏常量定义（假设为5），元素由用户输入。 基本思想（拆解递归）：假设数组 a 中元素的个数为 n：  递归出口（基线条件）：如果 n 等于 1，说明数组里只剩一个元素了，那最大值绝对是它，直接返回 a[0]。 递归规">
+<meta property="og:type" content="article">
+<meta property="og:title" content="c note">
+<meta property="og:url" content="https://baiyushan1.github.io/2026/11/19/c-note/index.html">
+<meta property="og:site_name" content="learning 1">
+<meta property="og:description" content="C语言递归求数组最大值核心思想 “分而治之” 的极简版：把大问题拆成小问题，直到问题小到可以直接解决。 一、 题目要求与基本思想题目要求：用递归方法求一维数组中最大整数。数组的大小使用宏常量定义（假设为5），元素由用户输入。 基本思想（拆解递归）：假设数组 a 中元素的个数为 n：  递归出口（基线条件）：如果 n 等于 1，说明数组里只剩一个元素了，那最大值绝对是它，直接返回 a[0]。 递归规">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-11-19T08:21:02.000Z">
+<meta property="article:modified_time" content="2026-11-19T08:37:03.429Z">
+<meta property="article:author" content="B.">
+<meta property="article:tag" content="c语言，学习笔记">
+<meta name="twitter:card" content="summary">
+  
+    <link rel="alternate" href="/atom.xml" title="learning 1" type="application/atom+xml">
+  
+  
+    <link rel="shortcut icon" href="/favicon.png">
+  
+  
+  
+<link rel="stylesheet" href="/css/style.css">
+
+  
+    
+<link rel="stylesheet" href="/fancybox/jquery.fancybox.min.css">
+
+  
+  
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/fork-awesome@1.2.0/css/fork-awesome.min.css">
+
+<meta name="generator" content="Hexo 7.3.0"></head>
+
+<body>
+  <div id="container">
+    <div id="wrap">
+      <header id="header">
+  <div id="banner"></div>
+  <div id="header-outer" class="outer">
+    <div id="header-title" class="inner">
+      <h1 id="logo-wrap">
+        <a href="/" id="logo">learning 1</a>
+      </h1>
+      
+        <h2 id="subtitle-wrap">
+          <a href="/" id="subtitle">Web</a>
+        </h2>
+      
+    </div>
+    <div id="header-inner" class="inner">
+      <nav id="main-nav">
+        <a id="main-nav-toggle" class="nav-icon"><span class="fa fa-bars"></span></a>
+        
+          <a class="main-nav-link" href="/">Home</a>
+        
+          <a class="main-nav-link" href="/archives">Archives</a>
+        
+      </nav>
+      <nav id="sub-nav">
+        
+        
+          <a class="nav-icon" href="/atom.xml" title="RSS 订阅"><span class="fa fa-rss"></span></a>
+        
+        <a class="nav-icon nav-search-btn" title="搜索"><span class="fa fa-search"></span></a>
+      </nav>
+      <div id="search-form-wrap">
+        <form action="//google.com/search" method="get" accept-charset="UTF-8" class="search-form"><input type="search" name="q" class="search-form-input" placeholder="搜索"><button type="submit" class="search-form-submit">&#xF002;</button><input type="hidden" name="sitesearch" value="https://baiyushan1.github.io"></form>
+      </div>
+    </div>
+  </div>
+</header>
+
+      <div class="outer">
+        <section id="main"><article id="post-c-note" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
+  <div class="article-meta">
+    <a href="/2026/11/19/c-note/" class="article-date">
+  <time class="dt-published" datetime="2026-11-19T08:21:02.000Z" itemprop="datePublished">2026-11-19</time>
+</a>
+    
+  <div class="article-category">
+    <a class="article-category-link" href="/categories/c%E8%AF%AD%E8%A8%80%E9%80%92%E5%BD%92%E5%87%BD%E6%95%B0%E8%B0%83%E7%94%A8/">c语言递归函数调用</a>
+  </div>
+
+  </div>
+  <div class="article-inner">
+    
+    
+      <header class="article-header">
+        
+  
+    <h1 class="p-name article-title" itemprop="headline name">
+      c note
+    </h1>
+  
+
+      </header>
+    
+    <div class="e-content article-entry" itemprop="articleBody">
+      
+        <h1 id="C语言递归求数组最大值"><a href="#C语言递归求数组最大值" class="headerlink" title="C语言递归求数组最大值"></a>C语言递归求数组最大值</h1><p>核心思想 <strong>“分而治之”</strong> 的极简版：把大问题拆成小问题，直到问题小到可以直接解决。</p>
+<h2 id="一、-题目要求与基本思想"><a href="#一、-题目要求与基本思想" class="headerlink" title="一、 题目要求与基本思想"></a>一、 题目要求与基本思想</h2><p><strong>题目要求：</strong><br>用递归方法求一维数组中最大整数。数组的大小使用宏常量定义（假设为5），元素由用户输入。</p>
+<p><strong>基本思想（拆解递归）：</strong><br>假设数组 <code>a</code> 中元素的个数为 <code>n</code>：</p>
+<ol>
+<li><strong>递归出口（基线条件）</strong>：如果 <code>n</code> 等于 1，说明数组里只剩一个元素了，那最大值绝对是它，直接返回 <code>a[0]</code>。</li>
+<li><strong>递归规律（缩小规模）</strong>：如果 <code>n</code> 大于 1，我们先求<strong>前 n-1 个元素</strong>的最大值，记为 <code>maxOfRest</code>。然后拿这个 <code>maxOfRest</code> 和<strong>最后一个元素 <code>a[n-1]</code></strong> 进行比较，谁大就返回谁。</li>
+</ol>
+<hr>
+<h2 id="二、-具体例子演示"><a href="#二、-具体例子演示" class="headerlink" title="二、 具体例子演示"></a>二、 具体例子演示</h2><p>假设数组里有 3 个元素：<code>a = &#123;3, 8, 5&#125;</code>，我们调用 <code>findMax(a, 3)</code>。</p>
+<p><strong>过程拆解：</strong></p>
+<ul>
+<li><strong>第 1 层（n&#x3D;3）</strong>：求 <code>&#123;3, 8, 5&#125;</code> 的最大值。<ul>
+<li>程序说：“我要先知道前 2 个 <code>&#123;3, 8&#125;</code> 的最大值（<code>maxOfRest</code>）。”</li>
+<li>调用 <code>findMax(a, 2)</code>。</li>
+</ul>
+</li>
+<li><strong>第 2 层（n&#x3D;2）</strong>：求 <code>&#123;3, 8&#125;</code> 的最大值。<ul>
+<li>程序说：“我要先知道前 1 个 <code>&#123;3&#125;</code> 的最大值（<code>maxOfRest</code>）。”</li>
+<li>调用 <code>findMax(a, 1)</code>。</li>
+</ul>
+</li>
+<li><strong>第 3 层（n&#x3D;1）</strong>：求 <code>&#123;3&#125;</code> 的最大值。<ul>
+<li>触发<strong>递归出口</strong>！因为 <code>n == 1</code>，直接返回 <code>a[0]</code>，也就是 <strong>3</strong>。</li>
+</ul>
+</li>
+</ul>
+<p><strong>开始“归”回（回溯阶段）：</strong></p>
+<ul>
+<li>回到<strong>第 2 层</strong>：刚才拿到了前1个最大值是 <code>3</code>。现在拿 <code>3</code> 和当前最后一个元素 <code>a[1]</code>（也就是 <code>8</code>）比较。<code>8 &gt; 3</code>，所以第 2 层返回 <strong>8</strong>。</li>
+<li>回到<strong>第 1 层</strong>：刚才拿到了前2个最大值是 <code>8</code>。现在拿 <code>8</code> 和当前最后一个元素 <code>a[2]</code>（也就是 <code>5</code>）比较。<code>8 &gt; 5</code>，所以第 1 层返回 <strong>8</strong>。</li>
+</ul>
+<p>最终结果：<strong>8</strong>。</p>
+<hr>
+<h2 id="三、-完整代码实现"><a href="#三、-完整代码实现" class="headerlink" title="三、 完整代码实现"></a>三、 完整代码实现</h2><pre><code class="c">#include &lt;stdio.h&gt;
+
+// 1. 数组大小使用宏常量定义
+#define SIZE 5
+
+// 2. 递归函数：求数组 a 前 n 个元素的最大值
+int findMax(int a[], int n) &#123;
+    // 递归出口：当只剩1个元素时，最大值就是它本身
+    if (n == 1) &#123;
+        return a[0];
+    &#125; 
+    // 递归规律：前 n-1 个元素的最大值
+    else &#123;
+        int maxOfRest = findMax(a, n - 1); // 递归调用
+        
+        // 比较 maxOfRest 和最后一个元素 a[n-1]
+        if (maxOfRest &gt; a[n - 1]) &#123;
+            return maxOfRest;
+        &#125; else &#123;
+            return a[n - 1];
+        &#125;
+    &#125;
+&#125;
+
+int main() &#123;
+    int a[SIZE];
+    int i, max;
+
+    // 提示并接收用户输入
+    // printf(&quot;请输入 %d 个整数：\n&quot;, SIZE);
+    for (i = 0; i &lt; SIZE; i++) &#123;
+        scanf(&quot;%d&quot;, &amp;a[i]);
+    &#125;
+
+    // 调用递归函数并输出
+    max = findMax(a, SIZE);
+    printf(&quot;%d\n&quot;, max);
+
+    return 0;
+&#125;
+</code></pre>
+
+      
+    </div>
+    <footer class="article-footer">
+      <a data-url="https://baiyushan1.github.io/2026/11/19/c-note/" data-id="cmwnarkwh00005wvk4mwe3v1e" data-title="c note" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      
+      
+      
+  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/c%E8%AF%AD%E8%A8%80%EF%BC%8C%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" rel="tag">c语言，学习笔记</a></li></ul>
+
+    </footer>
+  </div>
+  
+    
+<nav id="article-nav">
+  
+  
+    <a href="/2026/10/31/learning%201/" id="article-nav-older" class="article-nav-link-wrap">
+      <strong class="article-nav-caption">后一篇</strong>
+      <div class="article-nav-title">learning 1</div>
+    </a>
+  
+</nav>
+
+  
+</article>
+
+
+</section>
+        
+          <aside id="sidebar">
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title">分类</h3>
+    <div class="widget">
+      <ul class="category-list"><li class="category-list-item"><a class="category-list-link" href="/categories/c%E8%AF%AD%E8%A8%80%E9%80%92%E5%BD%92%E5%87%BD%E6%95%B0%E8%B0%83%E7%94%A8/">c语言递归函数调用</a></li></ul>
+    </div>
+  </div>
+
+
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title">标签</h3>
+    <div class="widget">
+      <ul class="tag-list" itemprop="keywords"><li class="tag-list-item"><a class="tag-list-link" href="/tags/c%E8%AF%AD%E8%A8%80%EF%BC%8C%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" rel="tag">c语言，学习笔记</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/web%EF%BC%8C%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" rel="tag">web，学习笔记</a></li></ul>
+    </div>
+  </div>
+
+
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title">标签云</h3>
+    <div class="widget tagcloud">
+      <a href="/tags/c%E8%AF%AD%E8%A8%80%EF%BC%8C%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" style="font-size: 10px;">c语言，学习笔记</a> <a href="/tags/web%EF%BC%8C%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" style="font-size: 10px;">web，学习笔记</a>
+    </div>
+  </div>
+
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title">归档</h3>
+    <div class="widget">
+      <ul class="archive-list"><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/11/">十一月 2026</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/10/">十月 2026</a></li></ul>
+    </div>
+  </div>
+
+
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title">最新文章</h3>
+    <div class="widget">
+      <ul>
+        
+          <li>
+            <a href="/2026/11/19/c-note/">c note</a>
+          </li>
+        
+          <li>
+            <a href="/2026/10/31/learning%201/">learning 1</a>
+          </li>
+        
+          <li>
+            <a href="/2026/10/31/hello-world/">Hello World</a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+
+  
+</aside>
+        
+      </div>
+      <footer id="footer">
+  
+  <div class="outer">
+    <div id="footer-info" class="inner">
+      
+      &copy; 2026 B.<br>
+      Powered by <a href="https://hexo.io/" target="_blank">Hexo</a>
+    </div>
+  </div>
+</footer>
+
+    </div>
+    <nav id="mobile-nav">
+  
+    <a href="/" class="mobile-nav-link">Home</a>
+  
+    <a href="/archives" class="mobile-nav-link">Archives</a>
+  
+</nav>
+    
+
+
+<script src="/js/jquery-3.6.4.min.js"></script>
+
+
+
+  
+<script src="/fancybox/jquery.fancybox.min.js"></script>
+
+
+
+
+<script src="/js/script.js"></script>
+
+
+
+
+
+  </div>
+</body>
+</html>
